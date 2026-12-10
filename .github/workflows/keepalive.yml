@@ -44,7 +44,7 @@ jobs:
 
       - name: Daily heartbeat commit (prevents GitHub disabling the schedule)
         run: |
-          today=$(date -u +%%F)
+          today=$(date -u +%F)
           mkdir -p .github
           if ! grep -q "$today" .github/last-heartbeat 2>/dev/null; then
             echo "$today" > .github/last-heartbeat
