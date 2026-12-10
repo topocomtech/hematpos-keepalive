@@ -29,7 +29,7 @@ jobs:
         run: |
           URL="https://hematpos-pork-preview.onrender.com/api/health"
           for attempt in 1 2 3; do
-            code=$(curl -sS -o /tmp/health.json -w "%%{http_code}" --max-time 90 "$URL" || true)
+            code=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 90 "$URL" || true)
             echo "attempt $attempt -> HTTP $code"
             cat /tmp/health.json 2>/dev/null || true
             echo
