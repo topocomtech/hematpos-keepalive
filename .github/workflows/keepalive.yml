@@ -22,6 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check out heartbeat file
+        uses: actions/checkout@v4
+
       - name: Wake Render service
         run: |
           URL="https://hematpos-pork-preview.onrender.com/api/health"
